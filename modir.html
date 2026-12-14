@@ -17,8 +17,8 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/estedad@5.3.0/index.css">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="img/app/paw-192.png">
+<link rel="apple-touch-icon" href="img/app/paw-ios-180.png">
 <style>
   :root{
     --bg:#eef2fb; --bg2:#dfe7f8; --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.88);
@@ -824,7 +824,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 
 /* ===== به‌روزرسانی خودکار نسخه ===== */
-const BUILD = "1797263846";
+const BUILD = "1797264089";
 async function checkVersion(){
   try { const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) return;
     const v = (await r.json()).build; if (v && v !== BUILD) { const k = "reloaded_" + v; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, 1); location.reload(); } } } catch {}
@@ -1038,7 +1038,7 @@ let tab = (() => { const t = new URLSearchParams(location.search).get("tab"); re
 
 function renderPanel(){
   $app.innerHTML = `<div class="top rise">
-      <div class="brand"><div class="lgo"><img src="logo-mark.png" alt=""></div><div class="wm"><b>ECONOGREEN</b></div><span class="role">مدیر</span></div>
+      <div class="brand"><div class="lgo"><img src="logo-login-transparent.png" alt=""></div><div class="wm"><b>ECONOGREEN</b></div><span class="role">مدیر</span></div>
       <div class="icons"><button class="ib press hav" id="prof" aria-label="پروفایل">👤</button><button class="ib press" id="hmem" aria-label="اعضا">${I.users}<b class="hb" id="nbm"></b></button><button class="ib press" id="hmsg" aria-label="پیام‌ها">${I.chat}<b class="hb" id="nb"></b></button><button class="ib press" id="alg" aria-label="زبان">🌐</button><button class="ib press" id="th" aria-label="تغییر تم">${getTheme()==="dark"?I.sun:I.moon}</button><button class="ib press" id="amore" aria-label="منو">⋮</button></div>
     </div>
     <div class="mtk rise" id="mtk" hidden></div>

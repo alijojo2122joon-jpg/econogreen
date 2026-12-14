@@ -16,8 +16,8 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/estedad@5.3.0/index.css">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="img/app/paw-192.png">
+<link rel="apple-touch-icon" href="img/app/paw-ios-180.png">
 <style>
   /* ===== رنگ‌ها: روشن ===== */
   :root{
@@ -1442,7 +1442,7 @@
   .cev2 .ct{font-weight:900;font-size:14px;font-variant-numeric:tabular-nums} .cev2 b{font-size:13.5px;line-height:1.8} .cev2 .cm{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
   .cvals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px} .cvals span{display:grid;gap:2px;font-size:10.5px;color:var(--muted);background:var(--field);border-radius:12px;padding:6px 8px}
   .cvals b{font-size:13px;color:var(--text)} .cvals .has b{color:var(--buy)} .cev2 p{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.8}
-  .iblk{margin-top:12px} .iblk h4{margin:0 0 4px;font-size:14px} .iblk p{margin:0;white-space:pre-wrap;line-height:2;font-size:13.5px} .logo2{background:#fff;padding:6px} .logo2 img{width:100%;height:100%;object-fit:contain}
+  .iblk{margin-top:12px} .iblk h4{margin:0 0 4px;font-size:14px} .iblk p{margin:0;white-space:pre-wrap;line-height:2;font-size:13.5px} .logo2{background:transparent;padding:6px}:root[data-theme="dark"] .logo2 img{filter:invert(1)} .logo2 img{width:100%;height:100%;object-fit:contain}
   .ctgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px} .ctcard{display:grid;gap:4px;justify-items:center;text-align:center;padding:16px 10px;border-radius:22px;text-decoration:none;color:var(--text);border:0;font:inherit;cursor:pointer}
   .ctcard span{font-size:30px} .ctcard b{font-size:14px} .ctcard small{font-size:11.5px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .plpick{display:grid;gap:8px} .plc2{display:grid;gap:3px;text-align:start;padding:12px 14px;border-radius:18px;border:2px solid transparent;background:var(--field);font:inherit;color:var(--text);cursor:pointer}
@@ -1470,7 +1470,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 
 /* ===== به‌روزرسانی خودکار نسخه ===== */
-const BUILD = "1797263846";
+const BUILD = "1797264089";
 async function checkVersion(){
   try { const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) return;
     const v = (await r.json()).build; if (v && v !== BUILD) { const k = "reloaded_" + v; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, 1); location.reload(); } } } catch {}
@@ -1947,7 +1947,7 @@ function drawInfoPage(el){
   let h = subHead(page);
   if (page === "about") {
     const any = A.about || A.goals || A.activities || A.services || A.founded || A.licenses;
-    h += `<div class="acard glass rise"><div class="top2"><span class="pp2 logo2"><img src="logo-mark.png" alt=""></span><div><h2>${esc(A.name || "Econogreen")}</h2><div class="sub2">${esc(A.tagline || "")}</div></div></div>
+    h += `<div class="acard glass rise"><div class="top2"><span class="pp2 logo2"><img src="logo-login-transparent.png" alt=""></span><div><h2>${esc(A.name || "Econogreen")}</h2><div class="sub2">${esc(A.tagline || "")}</div></div></div>
       ${A.about ? `<p>${esc(A.about)}</p>` : ""}<div class="kv">${A.founded ? `<div><span>${S.founded}</span><b>${esc(A.founded)}</b></div>` : ""}${A.licenses ? `<div><span>${S.licenses}</span><b>${esc(A.licenses)}</b></div>` : ""}</div>
       ${blk("🎯 " + S.goals, A.goals)}${blk("📌 " + S.acts, A.activities)}${blk("🧩 " + S.services, A.services)}${any ? "" : `<p class="upd">${S.noInfo}</p>`}</div>`;
   } else if (page === "inst") {
@@ -2260,7 +2260,7 @@ function openProfile(){
 }
 function topbar(){
   return `<div class="top rise">
-    <div class="brand"><div class="lgo"><img src="logo-mark.png" alt=""></div><div class="wm"><b>ECONOGREEN</b></div></div>
+    <div class="brand"><div class="lgo"><img src="logo-login-transparent.png" alt=""></div><div class="wm"><b>ECONOGREEN</b></div></div>
     <div class="icons">
       ${me ? `<button class="ib meav" id="meav" aria-label="${T.myProfile}">${myAvatarHTML()}<b class="bdg" id="bdg" hidden></b></button>` : ""}
       <button class="ib" id="lg" aria-label="${T.lang}">${I.globe}</button>
@@ -2528,7 +2528,7 @@ function statsHTML(st){
 async function shareStats(st){
   const c = document.createElement("canvas"); c.width = 1080; c.height = 1080; const g = c.getContext("2d");
   const grd = g.createLinearGradient(0, 0, 0, 1080); grd.addColorStop(0, "#15120b"); grd.addColorStop(1, "#2a2212"); g.fillStyle = grd; g.fillRect(0, 0, 1080, 1080);
-  try { const im = new Image(); im.src = "logo-mark.png"; await im.decode(); g.fillStyle = "#fff"; g.beginPath(); g.arc(540, 200, 110, 0, 7); g.fill(); g.drawImage(im, 460, 120, 160, 160); } catch {}
+  try { const im = new Image(); im.src = "logo-login-transparent.png"; await im.decode(); g.save(); try { g.filter = "invert(1)"; g.drawImage(im, 420, 80, 240, 240); } finally { g.restore(); } } catch {}
   g.textAlign = "center"; g.fillStyle = "#f6e7b8"; g.font = "600 46px Montserrat, Arial"; g.fillText("Econogreen", 540, 380);
   g.fillStyle = "#fff"; g.font = "900 220px Montserrat, Arial"; g.fillText(st.rate + "%", 540, 640);
   g.font = "700 52px Vazirmatn, Tahoma, Arial"; g.direction = T.dir; g.fillText(`${T.winRate} · ${T.m[market]} · ${T.per[per]}`, 540, 740);

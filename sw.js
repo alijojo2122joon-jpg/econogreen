@@ -14,7 +14,7 @@ self.addEventListener("fetch", e => {
 self.addEventListener("push", e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = { title: "Econogreen", body: e.data ? e.data.text() : "" }; }
   e.waitUntil(self.registration.showNotification(d.title || "Econogreen", { body: d.body || "", tag: d.tag, renotify: true, dir: "rtl", lang: "fa",
-    icon: "img/app/icon-192.png", badge: "img/app/icon-192.png", vibrate: [120, 60, 120], data: { url: d.url || "./" } }));
+    icon: "img/app/paw-192.png", badge: "img/app/paw-192.png", vibrate: [120, 60, 120], data: { url: d.url || "./" } }));
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
