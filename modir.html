@@ -824,7 +824,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 
 /* ===== به‌روزرسانی خودکار نسخه ===== */
-const BUILD = "1794327836";
+const BUILD = "1797263846";
 async function checkVersion(){
   try { const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) return;
     const v = (await r.json()).build; if (v && v !== BUILD) { const k = "reloaded_" + v; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, 1); location.reload(); } } } catch {}
@@ -1012,7 +1012,7 @@ async function callFn(body){
 /* ورود مدیر */
 function renderLogin(note = ""){
   $app.innerHTML = `<form class="login" id="f">
-    <div class="logo glass rise"><img src="logo-full.png" alt="Econogreen"></div>
+    <div class="logo glass rise"><img src="logo-login-transparent.png" alt="Econogreen"></div>
     <div class="bigwm rise" style="--i:1"><b>ECONOGREEN</b></div>
     <h1 class="rise" style="--i:1">پنل مدیریت</h1>
     <div class="tag rise" style="--i:2">فقط برای مدیر</div>
@@ -3084,7 +3084,7 @@ async function sheetAutoNews(){
 // ورود دو مرحله‌ای: بعد از رمز، کد ۶ رقمی برنامه‌ی Authenticator (Google Authenticator / Microsoft Authenticator)
 function renderMfa(note = ""){
   $app.innerHTML = `<form class="login" id="mf">
-    <div class="logo glass rise"><img src="logo-full.png" alt="Econogreen"></div>
+    <div class="logo glass rise"><img src="logo-login-transparent.png" alt="Econogreen"></div>
     <h1 class="rise" style="--i:1">تأیید دو مرحله‌ای</h1>
     <div class="tag rise" style="--i:2">کد ۶ رقمی برنامه‌ی Authenticator را وارد کنید</div>
     <label class="field glass rise" style="--i:3">${I.lock}<input id="mcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required placeholder="— — — — — —" class="ltr mcode"></label>

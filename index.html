@@ -1470,7 +1470,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 
 /* ===== به‌روزرسانی خودکار نسخه ===== */
-const BUILD = "1794327836";
+const BUILD = "1797263846";
 async function checkVersion(){
   try { const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) return;
     const v = (await r.json()).build; if (v && v !== BUILD) { const k = "reloaded_" + v; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, 1); location.reload(); } } } catch {}
@@ -2287,7 +2287,7 @@ document.addEventListener("click", e => { const p = $("pop"); if (p && !e.target
 function renderLogin(){
   view = "login"; stopLive(); removeChat();
   $app.innerHTML = `<form class="login" id="f">
-    <div class="logo glass glow rise" style="--bd:9s"><img src="logo-full.png" alt="Econogreen"></div>
+    <div class="logo glass glow rise" style="--bd:9s"><img src="logo-login-transparent.png" alt="Econogreen"></div>
     <div class="bigwm rise" style="--i:1"><b>ECONOGREEN</b></div>
     <h1 class="rise" style="--i:2">${T.welcome}</h1>
     <div class="tag rise" style="--i:2">${T.loginSub}</div>
@@ -4537,7 +4537,7 @@ function renderSignup(){
   view = "signup"; stopLive(); removeChat(); const S = SU[lang] || SU.fa;
   const f = (id, ph, a = "") => `<label class="field glass rise">${id === "su_pw" || id === "su_pw2" ? I.lock : I.user}<input id="${id}" placeholder="${ph}" ${a}></label>`;
   $app.innerHTML = `<form class="login signup" id="sf" novalidate>
-    <div class="logo glass rise"><img src="logo-full.png" alt="Econogreen"></div>
+    <div class="logo glass rise"><img src="logo-login-transparent.png" alt="Econogreen"></div>
     <h1 class="rise">${S.t}</h1><div class="tag rise">${S.sub}</div>
     ${f("su_name", S.name, 'maxlength="80" autocomplete="name" required')}
     ${f("su_email", S.email, 'type="email" dir="ltr" maxlength="120" autocomplete="email" required')}
