@@ -71,7 +71,7 @@ public final class Notifier {
         Intent i = new Intent(c, MainActivity.class).putExtra("path", path).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent pi = PendingIntent.getActivity(c, id, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, CH) : new Notification.Builder(c);
-        b.setSmallIcon(R.mipmap.ic_launcher).setContentTitle(title).setContentText(body).setStyle(new Notification.BigTextStyle().bigText(body))
+        b.setSmallIcon(R.drawable.ic_econogreen_notification).setContentTitle(title).setContentText(body).setStyle(new Notification.BigTextStyle().bigText(body))
             .setAutoCancel(true).setContentIntent(pi).setDefaults(Notification.DEFAULT_ALL);
         if (Build.VERSION.SDK_INT < 26) b.setPriority(Notification.PRIORITY_HIGH);
         try { ((NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).notify(id, b.build()); } catch (Exception ignored) {}

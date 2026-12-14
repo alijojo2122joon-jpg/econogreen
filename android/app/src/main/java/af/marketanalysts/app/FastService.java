@@ -16,7 +16,7 @@ public class FastService extends Service {
         Notifier.channels(this);
         PendingIntent pi = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, Notifier.CH_FG) : new Notification.Builder(this);
-        Notification n = b.setSmallIcon(R.mipmap.ic_launcher).setContentTitle("Econogreen").setContentText("اعلان فوری سیگنال‌ها و هشدارها فعال است").setContentIntent(pi).setOngoing(true).build();
+        Notification n = b.setSmallIcon(R.drawable.ic_econogreen_notification).setContentTitle("Econogreen").setContentText("اعلان فوری سیگنال‌ها و هشدارها فعال است").setContentIntent(pi).setOngoing(true).build();
         try {
             if (Build.VERSION.SDK_INT >= 29) startForeground(77, n, android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
             else startForeground(77, n);
