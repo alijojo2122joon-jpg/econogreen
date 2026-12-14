@@ -1973,13 +1973,14 @@ function drawInfoPage(el){
 }
 
 /* ----- پرداخت: روش‌های تعریف‌شده توسط مدیر + ارسال رسید + وضعیت ----- */
+const ONLINE_CHECKOUT_DISABLED = true;
 async function renderPay(box){
   if (!box) return; const S = SPx();
   const [{ data: plans }, { data: pays }, { data: pms }, gwr] = await Promise.all([
     sb.from("plans").select("*").eq("active", true).order("sort"), sb.from("payments").select("*").order("created_at", { ascending: false }).limit(20),
-    sb.from("payment_methods").select("*").eq("active", true).order("sort"), sb.rpc("gateway_enabled").then(r => r, () => ({ data: false }))]);
+    sb.from("payment_methods").select("*").eq("active", true).order("sort"), (ONLINE_CHECKOUT_DISABLED ? Promise.resolve({ data: false }) : sb.rpc("gateway_enabled").then(r => r, () => ({ data: false })))]);
   if (!box.isConnected) return;
-  const gw = !!gwr?.data, days = me.expires_at ? Math.max(0, Math.ceil((new Date(me.expires_at) - Date.now()) / DAY)) : 0;
+  const gw = !ONLINE_CHECKOUT_DISABLED && !!gwr?.data, days = me.expires_at ? Math.max(0, Math.ceil((new Date(me.expires_at) - Date.now()) / DAY)) : 0;
   const nm = p => (lang === "ps" ? p.name_ps : lang === "en" ? p.name_en : p.name_fa) || p.name_fa;
   const money = (v, c) => v != null && v !== "" ? `${Number(v).toLocaleString("en-US")} ${esc(c || "")}` : "";
   let selPlan = (plans || [])[0]?.id || null;
@@ -1988,6 +1989,7 @@ async function renderPay(box){
       <h4 class="plg">${S.plans}</h4><div class="plpick">${(plans || []).map(p => `<button type="button" class="plc2 ${p.id === selPlan ? "on" : ""}" data-pp="${p.id}"><b>${esc(nm(p))}</b>
         <span><b class="ltr">${Number(p.price_afn).toLocaleString("en-US")}</b> ${S.afn} · ${p.months} ${S.mon}</span>${(p.features || []).length ? `<small>${(p.features || []).slice(0, 3).map(esc).join(" · ")}</small>` : ""}</button>`).join("")}</div>
       <h4 class="plg">${S.methods}</h4><p class="nphint">${S.payNote}</p>
+      ${ONLINE_CHECKOUT_DISABLED ? `<p class="nphint">${lang === "en" ? "HesabPay checkout is temporarily unavailable." : lang === "ps" ? "د حساب‌پې انلاین تادیه لنډمهاله بنده ده." : "پرداخت آنلاین حساب‌پی موقتاً غیرفعال است."}</p>` : ""}
       ${gw ? `<div class="pmc glass"><div class="pmh"><span class="pml">💳</span><div><b>HesabPay</b><small>${S.online}</small></div></div><button type="button" class="cta press" data-gw="1">${S.onlineBtn}</button></div>` : ""}
       ${(pms || []).map(m => `<div class="pmc glass" data-pm="${m.id}"><div class="pmh">${m.logo_url && /^https:\/\//.test(m.logo_url) ? `<img class="pml" src="${esc(m.logo_url)}" alt="">` : `<span class="pml">${esc([...m.name][0] || "💳")}</span>`}
           <div><b>${esc(m.name)}</b>${m.description ? `<small>${esc(m.description)}</small>` : ""}</div>${m.amount != null ? `<span class="pma ltr">${money(m.amount, m.currency)}</span>` : m.currency ? `<span class="pma ltr">${esc(m.currency)}</span>` : ""}</div>
@@ -2004,7 +2006,7 @@ async function renderPay(box){
     const pp = t.closest("[data-pp]"); if (pp) { selPlan = Number(pp.dataset.pp); box.querySelectorAll("[data-pp]").forEach(x => x.classList.toggle("on", x === pp)); return; }
     const cp = t.closest("[data-cp]"); if (cp) { try { await navigator.clipboard.writeText(cp.dataset.cp); cp.textContent = S.copiedS; setTimeout(() => cp.textContent = S.copy, 1600); } catch {} return; }
     if (t.closest("#pychat")) { if ($("chat")) openChat(); return; }
-    if (t.closest("[data-gw]")) { const b = t.closest("[data-gw]"); b.disabled = true; const old = b.textContent; b.innerHTML = '<span class="spin"></span>';
+    if (t.closest("[data-gw]")) { if (ONLINE_CHECKOUT_DISABLED) return; const b = t.closest("[data-gw]"); b.disabled = true; const old = b.textContent; b.innerHTML = '<span class="spin"></span>';
       try { const { data: ss } = await sb.auth.getSession();
         const r = await fetch(SUPABASE_URL + "/functions/v1/pay-checkout", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + ss.session.access_token, apikey: SUPABASE_KEY }, body: JSON.stringify({ plan_id: selPlan }) });
         const j = await r.json().catch(() => ({})); if (r.ok && j.url) { store.set("pay_pending", j.payment_id); location.href = j.url; return; }

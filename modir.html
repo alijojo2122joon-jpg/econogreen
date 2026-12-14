@@ -1694,7 +1694,8 @@ async function sheetBilling(){
     if (error) return toast("خطا: " + (/length/.test(error.message) ? "کلید درست نیست" : error.message), true);
     $("hp_key").value = ""; hpPaint(data || {}); toast("تنظیمات HesabPay ذخیره شد ✓"); };
   $("hp_del").onclick = async () => { if (!confirm("کلید HesabPay حذف و پرداخت آنلاین غیرفعال شود؟")) return; const { data, error } = await sb.rpc("admin_clear_gateway_key"); if (error) return toast("خطا: " + error.message, true); hpPaint(data || {}); toast("کلید حذف شد"); };
-  $("hp_test").onclick = async () => { const b = $("hp_test"), r = $("hp_res"); b.disabled = true; r.innerHTML = `<span class="spin"></span> در حال آزمایش…`;
+  const ONLINE_CHECKOUT_DISABLED = true;
+  $("hp_test").onclick = async () => { if (ONLINE_CHECKOUT_DISABLED) { $("hp_res").textContent = "آزمایش پرداخت آنلاین حساب‌پی موقتاً غیرفعال است."; return; } const b = $("hp_test"), r = $("hp_res"); b.disabled = true; r.innerHTML = `<span class="spin"></span> در حال آزمایش…`;
     try { const { data, error } = await sb.functions.invoke("pay-checkout", { body: { action: "test" } });
       let d = data; if (error) { try { d = await error.context.json(); } catch { d = { error: error.message }; } }
       r.innerHTML = d?.ok ? `✅ اتصال برقرار است (${d.env === "production" ? "واقعی" : "آزمایشی"} · ${d.ms} ms). یک جلسه‌ی آزمایشی ساخته شد که پرداخت نمی‌شود و خودش منقضی می‌شود.`
