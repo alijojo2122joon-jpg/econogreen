@@ -1,0 +1,38 @@
+name: Build Econogreen APKs without publishing a release
+on:
+  push:
+    branches: [econogreen-prep]
+    paths: ["android/**", ".github/workflows/econogreen-apks.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v3
+        with: { gradle-version: "8.7" }
+      - name: Use existing signing key
+        env:
+          MA_KEY_PASS: ${{ secrets.MA_KEY_PASS }}
+        run: |
+          test -s android/ma.jks.enc && test -n "$MA_KEY_PASS"
+          KS="$RUNNER_TEMP/econogreen.jks"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in android/ma.jks.enc -out "$KS" -pass env:MA_KEY_PASS
+          echo "MA_KEYSTORE=$KS" >> "$GITHUB_ENV"
+      - name: Build both Android variants
+        env:
+          MA_KEY_PASS: ${{ secrets.MA_KEY_PASS }}
+        run: |
+          gradle -p android assembleMemberDebug assembleAdminDebug --no-daemon -Pvc=$((100+GITHUB_RUN_NUMBER))
+          mkdir out
+          cp android/app/build/outputs/apk/member/debug/app-member-debug.apk out/Econogreen.apk
+          cp android/app/build/outputs/apk/admin/debug/app-admin-debug.apk out/Econogreen-Admin.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: econogreen-apks
+          path: out/*.apk
+          if-no-files-found: error
