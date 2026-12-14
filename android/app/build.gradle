@@ -24,15 +24,15 @@ android {
     productFlavors {
         member {
             dimension "role"
-            buildConfigField "String", "START_URL", '"https://alijojo2122joon-jpg.github.io/Silver-signals/"'
-            resValue "string", "app_name", "Market Analysts"
+            buildConfigField "String", "START_URL", '"https://alijojo2122joon-jpg.github.io/econogreen/"'
+            resValue "string", "app_name", "Econogreen"
             buildConfigField "String", "APK_NAME", '"MarketAnalysts.apk"'
         }
         admin {
             dimension "role"
             applicationIdSuffix ".admin"
-            buildConfigField "String", "START_URL", '"https://alijojo2122joon-jpg.github.io/Silver-signals/modir.html"'
-            resValue "string", "app_name", "MA مدیر"
+            buildConfigField "String", "START_URL", '"https://alijojo2122joon-jpg.github.io/econogreen/modir.html"'
+            resValue "string", "app_name", "Econogreen مدیر"
             buildConfigField "String", "APK_NAME", '"MarketAnalysts-Admin.apk"'
         }
     }

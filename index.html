@@ -7,12 +7,12 @@
 <script>/* clickjacking guard: never run inside a frame from another site */try{if(top!==self&&top.location.origin!==location.origin)throw 0}catch(e){document.documentElement.style.display="none";top.location=self.location.href}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e8ebf0">
-<title>Market Analysts</title>
+<title>Econogreen</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Market Analysts">
+<meta name="apple-mobile-web-app-title" content="Econogreen">
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/estedad@5.3.0/index.css">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
@@ -1947,7 +1947,7 @@ function drawInfoPage(el){
   let h = subHead(page);
   if (page === "about") {
     const any = A.about || A.goals || A.activities || A.services || A.founded || A.licenses;
-    h += `<div class="acard glass rise"><div class="top2"><span class="pp2 logo2"><img src="logo-mark.png" alt=""></span><div><h2>${esc(A.name || "Market Analysts")}</h2><div class="sub2">${esc(A.tagline || "")}</div></div></div>
+    h += `<div class="acard glass rise"><div class="top2"><span class="pp2 logo2"><img src="logo-mark.png" alt=""></span><div><h2>${esc(A.name || "Econogreen")}</h2><div class="sub2">${esc(A.tagline || "")}</div></div></div>
       ${A.about ? `<p>${esc(A.about)}</p>` : ""}<div class="kv">${A.founded ? `<div><span>${S.founded}</span><b>${esc(A.founded)}</b></div>` : ""}${A.licenses ? `<div><span>${S.licenses}</span><b>${esc(A.licenses)}</b></div>` : ""}</div>
       ${blk("🎯 " + S.goals, A.goals)}${blk("📌 " + S.acts, A.activities)}${blk("🧩 " + S.services, A.services)}${any ? "" : `<p class="upd">${S.noInfo}</p>`}</div>`;
   } else if (page === "inst") {
@@ -2258,7 +2258,7 @@ function openProfile(){
 }
 function topbar(){
   return `<div class="top rise">
-    <div class="brand"><div class="lgo"><img src="logo-mark.png" alt=""></div><div class="wm"><b>MARKET</b><small>ANALYSTS</small></div></div>
+    <div class="brand"><div class="lgo"><img src="logo-mark.png" alt=""></div><div class="wm"><b>ECONOGREEN</b></div></div>
     <div class="icons">
       ${me ? `<button class="ib meav" id="meav" aria-label="${T.myProfile}">${myAvatarHTML()}<b class="bdg" id="bdg" hidden></b></button>` : ""}
       <button class="ib" id="lg" aria-label="${T.lang}">${I.globe}</button>
@@ -2285,8 +2285,8 @@ document.addEventListener("click", e => { const p = $("pop"); if (p && !e.target
 function renderLogin(){
   view = "login"; stopLive(); removeChat();
   $app.innerHTML = `<form class="login" id="f">
-    <div class="logo glass glow rise" style="--bd:9s"><img src="logo-mark.png" alt="Market Analysts"></div>
-    <div class="bigwm rise" style="--i:1"><b>MARKET</b><small>ANALYSTS</small></div>
+    <div class="logo glass glow rise" style="--bd:9s"><img src="logo-full.png" alt="Econogreen"></div>
+    <div class="bigwm rise" style="--i:1"><b>ECONOGREEN</b></div>
     <h1 class="rise" style="--i:2">${T.welcome}</h1>
     <div class="tag rise" style="--i:2">${T.loginSub}</div>
     <div class="rise" style="--i:3">${langsHTML()}</div>
@@ -2527,12 +2527,12 @@ async function shareStats(st){
   const c = document.createElement("canvas"); c.width = 1080; c.height = 1080; const g = c.getContext("2d");
   const grd = g.createLinearGradient(0, 0, 0, 1080); grd.addColorStop(0, "#15120b"); grd.addColorStop(1, "#2a2212"); g.fillStyle = grd; g.fillRect(0, 0, 1080, 1080);
   try { const im = new Image(); im.src = "logo-mark.png"; await im.decode(); g.fillStyle = "#fff"; g.beginPath(); g.arc(540, 200, 110, 0, 7); g.fill(); g.drawImage(im, 460, 120, 160, 160); } catch {}
-  g.textAlign = "center"; g.fillStyle = "#f6e7b8"; g.font = "600 46px Montserrat, Arial"; g.fillText("MARKET ANALYSTS", 540, 380);
+  g.textAlign = "center"; g.fillStyle = "#f6e7b8"; g.font = "600 46px Montserrat, Arial"; g.fillText("Econogreen", 540, 380);
   g.fillStyle = "#fff"; g.font = "900 220px Montserrat, Arial"; g.fillText(st.rate + "%", 540, 640);
   g.font = "700 52px Vazirmatn, Tahoma, Arial"; g.direction = T.dir; g.fillText(`${T.winRate} · ${T.m[market]} · ${T.per[per]}`, 540, 740);
   g.font = "600 44px Vazirmatn, Tahoma, Arial"; g.fillStyle = "#9fe3b8"; g.fillText(`${T.wins}: ${st.w}`, 380, 860); g.fillStyle = "#ffb0b2"; g.fillText(`${T.losses}: ${st.l}`, 700, 860);
   g.fillStyle = "#c9b98f"; g.font = "500 34px Montserrat, Arial"; g.fillText(MK[market].sym, 540, 960);
-  const txt = tt(T.shareTxt, { p: st.rate, m: T.m[market], per: T.per[per] }) + " — Market Analysts";
+  const txt = tt(T.shareTxt, { p: st.rate, m: T.m[market], per: T.per[per] }) + " — Econogreen";
   const blob = await new Promise(r => c.toBlob(r, "image/png"));
   if (window.AndroidBridge?.shareImage) { const fr = new FileReader(); fr.onload = () => window.AndroidBridge.shareImage(fr.result.split(",")[1], txt); fr.readAsDataURL(blob); return; }
   const file = new File([blob], "market-analysts-stats.png", { type: "image/png" });
@@ -2963,12 +2963,12 @@ async function pushTeardown(){
 
 const PUL = { fa: { t: "📲 اعلان روی گوشی", on: "فعال است ✓ — سیگنال‌ها، هشدار قیمت، پیام استاد و نتیجه‌ی پرداخت حتی وقتی برنامه بسته است می‌رسد.", off: "فعال نیست — وقتی سایت بسته است اعلانی نمی‌گیرید.", btn: "فعال‌سازی اعلان",
     denied: "اعلان در تنظیمات مرورگر مسدود شده است. از تنظیمات سایت (🔒 کنار آدرس) «Notifications» را روی Allow بگذارید.", ios: "در آیفون: اول در Safari دکمه‌ی اشتراک ⬆️ ← «Add to Home Screen» را بزنید، برنامه را از صفحه‌ی اصلی باز کنید و دوباره اینجا «فعال‌سازی» را بزنید.",
-    unsupported: "این مرورگر اعلان پس‌زمینه ندارد؛ از Chrome یا اپ اندروید Market Analysts استفاده کنید.", error: "فعال‌سازی ناموفق بود؛ دوباره امتحان کنید.",
-    app: "اپ هر چند دقیقه در پس‌زمینه پیام‌های تازه را بررسی می‌کند.", fast: "اعلان فوری (بررسی هر ۱ دقیقه)", fastH: "یک اعلان کوچک ثابت در نوار گوشی می‌ماند؛ اگر خاموش شود، بررسی هر ۱۵ دقیقه است.", perm: "اجازه‌ی اعلان به اپ داده نشده؛ از تنظیمات گوشی ← برنامه‌ها ← Market Analysts ← اعلان‌ها روشن کنید." },
+    unsupported: "این مرورگر اعلان پس‌زمینه ندارد؛ از Chrome یا اپ اندروید Econogreen استفاده کنید.", error: "فعال‌سازی ناموفق بود؛ دوباره امتحان کنید.",
+    app: "اپ هر چند دقیقه در پس‌زمینه پیام‌های تازه را بررسی می‌کند.", fast: "اعلان فوری (بررسی هر ۱ دقیقه)", fastH: "یک اعلان کوچک ثابت در نوار گوشی می‌ماند؛ اگر خاموش شود، بررسی هر ۱۵ دقیقه است.", perm: "اجازه‌ی اعلان به اپ داده نشده؛ از تنظیمات گوشی ← برنامه‌ها ← Econogreen ← اعلان‌ها روشن کنید." },
   en: { t: "📲 Phone notifications", on: "On ✓ — signals, price alerts, teacher messages and payment results arrive even when the app is closed.", off: "Off — you won't get notifications while the site is closed.", btn: "Enable notifications",
     denied: "Notifications are blocked in your browser settings. Allow them from the site settings (🔒 next to the address).", ios: "On iPhone: in Safari tap Share ⬆️ → “Add to Home Screen”, open the app from the home screen, then tap Enable here.",
-    unsupported: "This browser can't receive background notifications; use Chrome or the Market Analysts Android app.", error: "Couldn't enable; please try again.",
-    app: "The app checks for new messages in the background.", fast: "Instant alerts (check every minute)", fastH: "Keeps a small silent notification in the status bar; when off, checks every 15 minutes.", perm: "Notifications aren't allowed for the app; enable them in phone Settings → Apps → Market Analysts → Notifications." } };
+    unsupported: "This browser can't receive background notifications; use Chrome or the Econogreen Android app.", error: "Couldn't enable; please try again.",
+    app: "The app checks for new messages in the background.", fast: "Instant alerts (check every minute)", fastH: "Keeps a small silent notification in the status bar; when off, checks every 15 minutes.", perm: "Notifications aren't allowed for the app; enable them in phone Settings → Apps → Econogreen → Notifications." } };
 PUL.ps = Object.assign({}, PUL.fa, { t: "📲 په ګوشي خبرتیا", btn: "خبرتیا فعالول" });
 const PU = () => PUL[lang] || PUL.fa;
 function pushCardHTML(){ const L = PU(), i = pushInfo();
@@ -3100,7 +3100,7 @@ document.addEventListener("click", async e => {
     if (r.error && !/duplicate/i.test(r.error.message)) { x.my_like = !x.my_like; x.likes += x.my_like ? 1 : -1; paintSoc(); } return; }
   if (e.target.closest("[data-sc]")) return openComments(id);
   if (e.target.closest("[data-ss]")) { const s = all.find(z => z.id === id) || dashSigs?.find?.(z => z.id === id); if (!s) return;
-    const txt = `📊 ${T.m?.[s.market || "xag"] || ""} · ${s.type === "buy" ? "خرید" : "فروش"}\nورود: ${s.entry_from}${s.entry_to ? " – " + s.entry_to : ""}\nحد ضرر: ${s.sl ?? "—"} · تارگت ۱: ${s.tp1 ?? "—"}\n— Market Analysts`;
+    const txt = `📊 ${T.m?.[s.market || "xag"] || ""} · ${s.type === "buy" ? "خرید" : "فروش"}\nورود: ${s.entry_from}${s.entry_to ? " – " + s.entry_to : ""}\nحد ضرر: ${s.sl ?? "—"} · تارگت ۱: ${s.tp1 ?? "—"}\n— Econogreen`;
     try { if (navigator.share) await navigator.share({ text: txt }); else { await navigator.clipboard.writeText(txt); banner("📋", SC().copied, ""); } } catch {} }
 });
 async function openComments(sid){
@@ -4144,9 +4144,9 @@ function banner(icon, title, sub, onTap){
   clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("show"), 6000);
   try { navigator.vibrate && navigator.vibrate([220, 90, 220]); } catch {}
   if (sndOn && (sfxBuf || !sfxCtx())) sfx(icon === "⏰" ? "caution" : "notification", .55); else if (sndOn) ding();
-  if (document.hidden) { let on = false; clearInterval(titleT); titleT = setInterval(() => { document.title = (on = !on) ? "🔔 " + title : "Market Analysts"; }, 1000); }
+  if (document.hidden) { let on = false; clearInterval(titleT); titleT = setInterval(() => { document.title = (on = !on) ? "🔔 " + title : "Econogreen"; }, 1000); }
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { clearInterval(titleT); document.title = "Market Analysts"; if (view === "feed") { loadFeed(); loadChat(); } } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { clearInterval(titleT); document.title = "Econogreen"; if (view === "feed") { loadFeed(); loadChat(); } } });
 window.addEventListener("online", () => { if (view === "feed") { loadFeed(); loadChat(); } else if (view === "msg") boot(); });
 window.addEventListener("offline", () => { if (view === "feed") { offline = true; statusLine("off"); drawFeed(); } });
 
@@ -4535,7 +4535,7 @@ function renderSignup(){
   view = "signup"; stopLive(); removeChat(); const S = SU[lang] || SU.fa;
   const f = (id, ph, a = "") => `<label class="field glass rise">${id === "su_pw" || id === "su_pw2" ? I.lock : I.user}<input id="${id}" placeholder="${ph}" ${a}></label>`;
   $app.innerHTML = `<form class="login signup" id="sf" novalidate>
-    <div class="logo glass rise"><img src="logo-mark.png" alt="Market Analysts"></div>
+    <div class="logo glass rise"><img src="logo-full.png" alt="Econogreen"></div>
     <h1 class="rise">${S.t}</h1><div class="tag rise">${S.sub}</div>
     ${f("su_name", S.name, 'maxlength="80" autocomplete="name" required')}
     ${f("su_email", S.email, 'type="email" dir="ltr" maxlength="120" autocomplete="email" required')}
@@ -4633,7 +4633,7 @@ sb.auth.onAuthStateChange((event, session) => {
   lastUid = uid;
   setTimeout(() => route(session), 0);
 });
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator && location.pathname.startsWith("/econogreen/")) navigator.serviceWorker.register("sw.js").catch(() => {});
 /* نصب روی کامپیوتر / گوشی (PWA) */
 let installEvt = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; document.documentElement.classList.add("can-install"); });

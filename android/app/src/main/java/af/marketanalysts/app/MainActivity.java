@@ -239,7 +239,7 @@ public class MainActivity extends Activity {
     }
 
     /* ===== به‌روزرسانی داخل برنامه ===== */
-    private static final String REL = "https://api.github.com/repos/alijojo2122joon-jpg/Silver-signals/releases/latest";
+    private static final String REL = "https://api.github.com/repos/alijojo2122joon-jpg/econogreen/releases/tags/econogreen-android-v1";
     private long dlId = -1;
     private void checkUpdate() {
         new Thread(() -> {

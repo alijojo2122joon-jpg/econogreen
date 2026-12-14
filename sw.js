@@ -1,18 +1,19 @@
 // Network-first service worker: always fresh when online, last copy when offline.
-const C = "ma-v1";
+const C = "econogreen-shell-v1";
+const scope = new URL(self.registration.scope);
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
   const r = e.request;
-  if (r.method !== "GET" || new URL(r.url).origin !== location.origin || r.url.includes("version.json")) return;
+  if (r.method !== "GET" || !r.url.startsWith(scope.href) || r.url.includes("version.json")) return;
   e.respondWith(fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)); } return res; })
     .catch(() => caches.match(r, { ignoreSearch: true })));
 });
 
 // Web Push: show notifications even when the site is closed.
 self.addEventListener("push", e => {
-  let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = { title: "Market Analysts", body: e.data ? e.data.text() : "" }; }
-  e.waitUntil(self.registration.showNotification(d.title || "Market Analysts", { body: d.body || "", tag: d.tag, renotify: true, dir: "rtl", lang: "fa",
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = { title: "Econogreen", body: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(d.title || "Econogreen", { body: d.body || "", tag: d.tag, renotify: true, dir: "rtl", lang: "fa",
     icon: "img/app/icon-192.png", badge: "img/app/icon-192.png", vibrate: [120, 60, 120], data: { url: d.url || "./" } }));
 });
 self.addEventListener("notificationclick", e => {
